@@ -1,0 +1,184 @@
+@font-face {
+  font-family: Gilroy;
+  src: local("Gilroy Light"), local("Gilroy-Light");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 20, 17, .30);
+  color: #20342c;
+  font: 300 16px/1.45 Gilroy, Manrope, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  width: min(680px, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+  background: #f7f8f3;
+  border-radius: 6px;
+  box-shadow: 0 12px 36px #101a1445;
+}
+
+aside {
+  background: #183c31;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 12px 14px;
+}
+
+aside strong {
+  margin: 0 8px 32px;
+  font: italic 800 24px/1 Arial, sans-serif;
+  letter-spacing: -1px;
+}
+
+aside small { font: 11px Manrope, sans-serif; letter-spacing: 1px; }
+nav { display: grid; gap: 5px; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; border: 0; border-radius: 3px; }
+
+nav button, #zu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  background: transparent;
+}
+
+nav button:hover, #zu:hover { background: #244c40; }
+nav button[aria-current] { background: #35624f; color: white; }
+#zu { margin-top: auto; font-size: 14px; justify-content: space-between; }
+kbd { font: 11px Manrope, sans-serif; border: 1px solid #799389; padding: 1px 5px; }
+
+section { min-height: 310px; padding: 26px 30px; }
+h1 { margin: 0 0 24px; font-size: 24px; font-weight: 600; }
+dl { margin: 0; font-variant-numeric: tabular-nums; }
+dl div:first-child { border-bottom: 1px solid #c9d4ca; padding-bottom: 15px; }
+dl div + div { margin-top: 15px; }
+dt { display: flex; align-items: center; gap: 8px; color: #4a6557; font-size: 14px; }
+dd { margin: 5px 0 0; font-size: 21px; overflow-wrap: anywhere; }
+#bank { font-size: clamp(26px, 3.3vw, 40px); font-weight: 600; letter-spacing: -.04em; }
+
+section:not(.uebersicht) dl { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+section:not(.uebersicht) dl div { margin: 0; border: 0; padding: 0; }
+section:not(.uebersicht) dd { font-size: 18px; letter-spacing: normal; }
+
+.kartenkopf, .kartendetail { display: none; }
+
+.uebersicht dl > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  width: min(100%, 356px);
+  min-height: 192px;
+  padding: 18px 22px;
+  border: 1px solid #446657;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(118deg, transparent 62%, #bbd58620 62% 66%, transparent 66% 69%, #bbd58618 69% 81%, transparent 81%),
+              linear-gradient(108deg, #12382d, #30614a);
+  box-shadow: 0 4px 10px #182f2424;
+}
+
+.uebersicht dl > div:first-child dt {
+  display: block;
+  color: #dfeddb;
+}
+
+.uebersicht .kartenkopf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kartenkopf b {
+  align-self: flex-end;
+  font: italic 800 17px/1 Arial, sans-serif;
+  letter-spacing: -.05em;
+  color: white;
+}
+
+.uebersicht dt .chip {
+  width: 36px;
+  height: 28px;
+  fill: #d3b780;
+  stroke: #836c45;
+  stroke-width: 1.2;
+}
+
+.uebersicht dt .kartenkopf + svg { display: none; }
+.uebersicht #bank { margin: 0; font-size: clamp(24px, 3.2vw, 35px); }
+.uebersicht dl > div + div {
+  display: flex;
+  max-width: 356px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.uebersicht .kartendetail { display: block; }
+.uebersicht dl dt.kartendetail {
+  margin-top: 11px;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.uebersicht dd.kartendetail { margin: 1px 0 0; font-size: 16px; }
+#kartennummer { letter-spacing: .08em; }
+.uebersicht :where(dl > div:first-child > *) { grid-column: 1 / -1; }
+.uebersicht dl .inhabertitel, .uebersicht dl #inhaber { grid-column: 1; }
+.uebersicht dl dt.ablauftitel, .uebersicht dl #ablauf { grid-column: 2; }
+.uebersicht dl dt.inhabertitel, .uebersicht dl dt.ablauftitel { grid-row: 5; }
+.uebersicht #inhaber, .uebersicht #ablauf { grid-row: 6; }
+#inhaber { overflow-wrap: anywhere; }
+.uebersicht #bar { margin: 0; }
+
+form { margin-top: 20px; border-top: 1px solid #c9d4ca; padding-top: 16px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; font-weight: 600; }
+.betraege { display: flex; gap: 8px; margin: 10px 0 16px; }
+.betraege button { flex: 1; background: #e3ebe1; padding: 8px 4px; }
+label { font-size: 14px; }
+input { width: 100%; margin: 4px 0 12px; padding: 8px 12px; border: 1px solid #9cac9d; }
+button[type="submit"] { padding: 10px 16px; background: #245638; color: white; }
+button:focus-visible, input:focus-visible { outline: 2px solid #81ae66; outline-offset: 2px; }
+button:disabled { opacity: .65; cursor: wait; }
+output:not(:empty) { display: block; margin-top: 16px; font-size: 14px; }
+
+svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 540px) {
+  main { grid-template-columns: 1fr; }
+  aside { display: grid; grid-template-columns: 1fr auto; padding: 10px; }
+  aside strong { align-self: center; margin: 4px; }
+  #zu { grid-column: 2; grid-row: 1; }
+  nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; margin-top: 8px; }
+  nav button { padding: 8px; font-size: 14px; }
+  section { min-height: 0; padding: 20px; }
+}

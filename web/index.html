@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleeca Bank</title>
+  <link rel="stylesheet" href="bank.css">
+  <script defer src="bank.js"></script>
+</head>
+<body hidden>
+  <main aria-label="Fleeca Bank">
+    <aside>
+      <strong>FLEECA <small>BANK</small></strong>
+      <nav aria-label="Bankmenü">
+        <button value="konto" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg> Mein Konto
+        </button>
+        <button value="auszahlen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v6h16v-6M12 3v11m-4-4 4 4 4-4"/></svg> Abheben
+        </button>
+        <button value="einzahlen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v6h16v-6M12 14V3m-4 4 4-4 4 4"/></svg> Einzahlen
+        </button>
+      </nav>
+      <button id="zu">Beenden <kbd>Esc</kbd></button>
+    </aside>
+    <section class="uebersicht" aria-labelledby="titel">
+      <h1 id="titel">Mein Konto</h1>
+      <dl>
+        <div>
+          <dt><span class="kartenkopf" aria-hidden="true">
+            <b>FLEECA</b>
+            <svg class="chip" viewBox="0 0 42 32"><rect x="1" y="1" width="40" height="30" rx="6"/><path d="M1 11h11l5-6h10v22H17l-5-6H1m26-10h14m-14 10h14M12 11v10"/></svg>
+          </span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg> Kontostand</dt>
+          <dd id="bank"></dd>
+          <dt class="kartendetail">Kartennummer</dt>
+          <dd class="kartendetail" id="kartennummer"></dd>
+          <dt class="kartendetail inhabertitel">Karteninhaber</dt>
+          <dd class="kartendetail" id="inhaber"></dd>
+          <dt class="kartendetail ablauftitel">Gültig bis</dt>
+          <dd class="kartendetail" id="ablauf"></dd>
+        </div>
+        <div>
+          <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h12v4M3 5v13a2 2 0 0 0 2 2h15V7"/><path d="M21 11h-5a2 2 0 0 0 0 4h5z"/></svg> Bargeld</dt>
+          <dd id="bar"></dd>
+        </div>
+      </dl>
+      <form hidden>
+        <fieldset>
+          <legend>Betrag wählen</legend>
+          <div class="betraege">
+            <button type="button" value="50">50 €</button>
+            <button type="button" value="100">100 €</button>
+            <button type="button" value="500">500 €</button>
+          </div>
+          <label for="betrag">Betrag in Euro</label>
+          <input id="betrag" type="number" min="1" max="1000000" step="1" required placeholder="0">
+          <button type="submit">Abheben</button>
+        </fieldset>
+      </form>
+      <output role="status"></output>
+    </section>
+  </main>
+</body>
+</html>
